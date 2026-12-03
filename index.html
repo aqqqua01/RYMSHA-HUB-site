@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rymsha Hub | м'ясні закуски, джерки, ковбаси, сири</title>
+<meta name="description" content="М'ясні закуски, джерки, кабаносики, ковбаси, сири та снеки. Відправка по Україні та Європі.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rymsha Hub | м'ясні закуски, джерки, ковбаси, сири">
+<meta property="og:description" content="Кабаносики, джерки, ковбаси, сир та снеки. Замовлення в чаті, відправка по Україні та Європі.">
+<meta property="og:image" content="img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/favicon.png">
+<script src="js/analytics.js"></script>
+</head>
+<body>
+<script src="js/icons.js"></script>
+
+<div class="promo-bar" id="promoBar"></div>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><img class="logo-mark" src="img/logo-mark.webp" alt="Rymsha Hub" width="34" height="34">RYMSHA<span>HUB</span></a>
+    <nav class="nav">
+      <a href="#boxes" class="nav-link">Бокси</a>
+      <a href="#catalog" class="nav-link">Каталог</a>
+      <a href="delivery.html" class="nav-link">Доставка по Європі</a>
+      <a href="#handoff" class="nav-link">Як замовити</a>
+      <button class="cart-btn" id="cartOpen" aria-label="Кошик"><svg class="ico"><use href="#i-cart"></use></svg> <span class="cart-word">Кошик</span> <span class="cart-count" id="cartCount">0</span></button>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobileMenu"><svg class="ico ico-lg"><use href="#i-menu"></use></svg></button>
+    </nav>
+  </div>
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#boxes"><svg class="ico"><use href="#i-box"></use></svg> Готові бокси</a>
+    <a href="#catalog"><svg class="ico"><use href="#i-bag"></use></svg> Каталог</a>
+    <a href="delivery.html"><svg class="ico"><use href="#i-truck"></use></svg> Доставка по Європі</a>
+    <a href="#handoff"><svg class="ico"><use href="#i-check"></use></svg> Як замовити</a>
+    <a href="#faq"><svg class="ico"><use href="#i-help"></use></svg> Питання і відповіді</a>
+    <div class="menu-soc">
+      <a href="https://www.instagram.com/rymsha_hub" target="_blank" aria-label="Instagram"><svg class="ico"><use href="#i-instagram"></use></svg></a>
+      <a href="https://t.me/rymsha_hub" target="_blank" aria-label="Telegram"><svg class="ico"><use href="#i-send"></use></svg></a>
+      <a href="https://www.tiktok.com/@rymsha_hub" target="_blank" aria-label="TikTok"><svg class="ico"><use href="#i-tiktok"></use></svg></a>
+      <a href="https://invite.viber.com/?g2=AQAM6mgdj0alh1KXHUucZ6NYC4K3BlTQ9vBaPbw%2FwNxKZUg5pqEhS8U3amhMbz%2Fm" target="_blank" aria-label="Viber"><svg class="ico"><use href="#i-viber"></use></svg></a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+   <div class="hero-copy">
+    <h1>М'ясні закуски, джерки та сири <em>до пива і не тільки</em></h1>
+    <p>Кабаносики, ковбаси, снеки, рибка. Все у вакуумі, відправка Новою Поштою по Україні та перевізниками по всій Європі.</p>
+    <div class="hero-actions">
+      <a href="#top" class="btn btn-red" id="heroHits"><svg class="ico"><use href="#i-fire"></use></svg> <span class="btn-label">Дивитись хіти</span></a>
+      <a href="#handoff" class="btn btn-ghost"><svg class="ico"><use href="#i-bag"></use></svg> Зібрати свій набір</a>
+    </div>
+    <div class="trust-row">
+      <div class="trust"><b>110+</b><span>позицій у прайсі</span></div>
+      <div class="trust"><b>17</b><span>країн Європи</span></div>
+      <div class="trust"><b>1–2 дні</b><span>відправка по Україні</span></div>
+    </div>
+   </div>
+   <div class="hero-art-wrap" id="heroArtWrap">
+     <div class="hero-art" id="heroArt"></div>
+     <p class="hero-art-hint">Тисніть на фото, щоб відкрити картку</p>
+   </div>
+  </div>
+</section>
+
+<div class="container" id="boxes">
+  <div id="boxesBlock"></div>
+</div>
+
+<div class="container">
+  <div class="return-banner" id="returnBanner"></div>
+</div>
+
+<div class="container" id="top">
+  <div id="topBody"></div>
+</div>
+
+<div id="handoff"></div>
+
+<div class="container" id="catalog">
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <input type="search" class="search" id="search" placeholder="Пошук: джерки, суджук, chorizo...">
+      <div class="select" id="sortSelect">
+        <button class="select-btn" id="sortBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Сортування">
+          <span id="sortLabel">За категоріями</span>
+          <svg class="ico select-arrow"><use href="#i-chevron"></use></svg>
+        </button>
+        <ul class="select-list" id="sortList" role="listbox" tabindex="-1"></ul>
+      </div>
+    </div>
+    <div class="chips-wrap" id="chipsWrap">
+      <div class="chips" id="chips"></div>
+      <button class="chips-nav prev" id="chipsPrev" aria-label="Ліворуч">‹</button>
+      <button class="chips-nav next" id="chipsNext" aria-label="Праворуч">›</button>
+    </div>
+  </div>
+  <div class="filter-row">
+    <button class="toggle-chip" id="availOnly" aria-pressed="false">
+      <svg class="ico"><use href="#i-check"></use></svg> Тільки в наявності
+    </button>
+    <span class="result-count" id="resultCount"></span>
+  </div>
+  <div id="catalogBody"><p class="empty-note">Завантажуємо прайс…</p></div>
+</div>
+
+<div class="container">
+  <div id="reviewsBlock"></div>
+  <div id="aboutBlock"></div>
+
+  <section class="section" id="faq">
+    <h2><svg class="ico ico-red"><use href="#i-help"></use></svg> Питання і відповіді</h2>
+    <div class="faq-list" id="faqList"></div>
+  </section>
+
+  <section class="cta-band">
+    <h3>Не знаєте, що обрати?</h3>
+    <p>Напишіть нам: підкажемо, що зараз найсмачніше, і зберемо набір під ваш бюджет.</p>
+    <div class="cta-btns">
+      <a class="btn btn-red" href="https://t.me/rymsha_hub_0984608707" target="_blank"><svg class="ico"><use href="#i-send"></use></svg> Написати в Telegram</a>
+      <a class="btn btn-dark" href="https://www.instagram.com/rymsha_hub" target="_blank"><svg class="ico"><use href="#i-instagram"></use></svg> Написати в Instagram</a>
+      <button class="btn btn-ghost-dark" id="shareBtn"><svg class="ico"><use href="#i-share"></use></svg> Поділитись</button>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="item-modal" id="itemModal" role="dialog" aria-modal="true" aria-label="Товар">
+  <button class="item-close" id="itemClose" aria-label="Закрити">×</button>
+  <div class="item-inner" id="itemBody"></div>
+</div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Кошик</h3>
+    <button class="drawer-close" id="cartClose">×</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <a href="index.html" class="logo"><img class="logo-mark" src="img/logo-mark.webp" alt="Rymsha Hub" width="34" height="34">RYMSHA<span>HUB</span></a>
+      <div class="muted">Замовлення приймаємо в Instagram, Telegram та Viber<br>Працюємо щодня 9:00–21:00</div>
+    </div>
+    <div class="socials" style="margin-top:0">
+      <a class="soc" href="https://www.instagram.com/rymsha_hub" target="_blank"><svg class="ico"><use href="#i-instagram"></use></svg> Instagram</a>
+      <a class="soc" href="https://t.me/rymsha_hub" target="_blank"><svg class="ico"><use href="#i-send"></use></svg> Telegram</a>
+      <a class="soc" href="https://www.tiktok.com/@rymsha_hub" target="_blank"><svg class="ico"><use href="#i-tiktok"></use></svg> TikTok</a>
+      <a class="soc" href="delivery.html"><svg class="ico"><use href="#i-truck"></use></svg> Доставка по Європі</a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Вгору"><svg class="ico"><use href="#i-arrow"></use></svg></button>
+
+<button class="sticky-cart" id="stickyCart">
+  <span class="sticky-main">
+    <span><svg class="ico"><use href="#i-cart"></use></svg> Кошик · <b id="stickyTotal">0</b> грн</span>
+    <span class="sticky-hint" id="stickyHint"></span>
+  </span>
+  <span class="sticky-go">Замовити <svg class="ico"><use href="#i-arrow"></use></svg></span>
+</button>
+
+<script src="js/app.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

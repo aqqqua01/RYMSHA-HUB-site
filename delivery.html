@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доставка по Європі | Rymsha Hub</title>
+<meta name="description" content="Перевізники в Німеччину, Польщу, Італію, Францію та інші країни Європи.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Доставка по Європі | Rymsha Hub">
+<meta property="og:description" content="Перевізники в 17 країн Європи. Знайдіть своє місто і замовляйте.">
+<meta property="og:image" content="img/og-image.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/favicon.png">
+<script src="js/analytics.js"></script>
+</head>
+<body>
+<script src="js/icons.js"></script>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><img class="logo-mark" src="img/logo-mark.webp" alt="Rymsha Hub" width="34" height="34">RYMSHA<span>HUB</span></a>
+    <nav class="nav">
+      <a href="index.html#catalog" class="nav-link">Каталог</a>
+      <a href="delivery.html" class="nav-link active">Доставка по Європі</a>
+      <a href="index.html#catalog" class="cart-btn"><svg class="ico"><use href="#i-bag"></use></svg> Каталог</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobileMenu"><svg class="ico ico-lg"><use href="#i-menu"></use></svg></button>
+    </nav>
+  </div>
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#boxes"><svg class="ico"><use href="#i-box"></use></svg> Готові бокси</a>
+    <a href="index.html#catalog"><svg class="ico"><use href="#i-bag"></use></svg> Каталог</a>
+    <a href="delivery.html"><svg class="ico"><use href="#i-truck"></use></svg> Доставка по Європі</a>
+    <a href="index.html#handoff"><svg class="ico"><use href="#i-check"></use></svg> Як замовити</a>
+    <a href="index.html#faq"><svg class="ico"><use href="#i-help"></use></svg> Питання і відповіді</a>
+    <div class="menu-soc">
+      <a href="https://www.instagram.com/rymsha_hub" target="_blank" aria-label="Instagram"><svg class="ico"><use href="#i-instagram"></use></svg></a>
+      <a href="https://t.me/rymsha_hub" target="_blank" aria-label="Telegram"><svg class="ico"><use href="#i-send"></use></svg></a>
+      <a href="https://www.tiktok.com/@rymsha_hub" target="_blank" aria-label="TikTok"><svg class="ico"><use href="#i-tiktok"></use></svg></a>
+      <a href="https://invite.viber.com/?g2=AQAM6mgdj0alh1KXHUucZ6NYC4K3BlTQ9vBaPbw%2FwNxKZUg5pqEhS8U3amhMbz%2Fm" target="_blank" aria-label="Viber"><svg class="ico"><use href="#i-viber"></use></svg></a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="page-title">
+    <h1><svg class="ico ico-red"><use href="#i-truck"></use></svg> Доставка по Європі</h1>
+    <p>Відправляємо у 17 країн Європи через перевізників, якими користуються наші клієнти.</p>
+  </div>
+
+  <div class="how-grid">
+    <div class="how-step">
+      <span class="how-n">1</span>
+      <b>Складаєте замовлення</b>
+      <p>Обираєте товари в <a href="index.html">каталозі</a> й надсилаєте нам у месенджер.</p>
+    </div>
+    <div class="how-step">
+      <span class="how-n">2</span>
+      <b>Знаходите перевізника</b>
+      <p>Нижче шукаєте своє місто, дзвоните перевізнику й домовляєтесь про рейс і оплату.</p>
+    </div>
+    <div class="how-step">
+      <span class="how-n">3</span>
+      <b>Ми відправляємо</b>
+      <p>Пакуємо у вакуум і відправляємо Новою Поштою на відділення перевізника.</p>
+    </div>
+    <div class="how-step">
+      <span class="how-n">4</span>
+      <b>Отримуєте посилку</b>
+      <p>Перевізник привозить її вам у вашу країну своїм рейсом.</p>
+    </div>
+  </div>
+
+  <div class="notice" id="disclaimer"></div>
+
+  <div class="toolbar" style="position:static">
+    <input type="search" class="search" id="citySearch" placeholder="Пошук міста або країни: Мюнхен, Берлін, Італія...">
+  </div>
+
+  <div id="carriersBody"><p class="empty-note">Завантаження…</p></div>
+
+  <section class="cta-band">
+    <h3>Не знайшли своє місто?</h3>
+    <p>Напишіть нам: підкажемо перевізника або підберемо варіант під вашу країну.</p>
+    <div class="cta-btns">
+      <a class="btn btn-red" href="https://t.me/rymsha_hub_0984608707" target="_blank"><svg class="ico"><use href="#i-send"></use></svg> Написати в Telegram</a>
+      <a class="btn btn-dark" href="index.html"><svg class="ico"><use href="#i-cart"></use></svg> До каталогу</a>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <a href="index.html" class="logo"><img class="logo-mark" src="img/logo-mark.webp" alt="Rymsha Hub" width="34" height="34">RYMSHA<span>HUB</span></a>
+      <div class="muted">Замовлення приймаємо в Instagram, Telegram та Viber</div>
+    </div>
+    <div class="socials" style="margin-top:0">
+      <a class="soc" href="https://www.instagram.com/rymsha_hub" target="_blank"><svg class="ico"><use href="#i-instagram"></use></svg> Instagram</a>
+      <a class="soc" href="https://t.me/rymsha_hub" target="_blank"><svg class="ico"><use href="#i-send"></use></svg> Telegram</a>
+      <a class="soc" href="https://www.tiktok.com/@rymsha_hub" target="_blank"><svg class="ico"><use href="#i-tiktok"></use></svg> TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/delivery.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>
