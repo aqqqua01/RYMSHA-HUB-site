@@ -403,6 +403,7 @@ function openItem(key, list) {
     </div>`;
   syncModal();
   box.scrollTop = 0;
+  document.getElementById('itemModal').classList.remove('form-only');
   document.getElementById('itemModal').classList.add('open');
   document.getElementById('overlay').classList.add('open');
 }
@@ -570,8 +571,26 @@ function boxCard(b) {
 function orderBox(id) {
   const b = BOXES.find(x => String(x.id) === String(id));
   if (!b) return;
+  modalKey = null;
+  const box = document.getElementById('itemBody');
+  box.innerHTML = `
+    <div class="item-info">
+      <div class="item-cat">${icon('box')} Готовий бокс</div>
+      <h3>${esc(b.name)}</h3>
+      <div class="item-price"><b>${b.price}</b> грн</div>
+      <div id="boxDelivery"></div>
+      <div class="item-act"><button class="btn btn-red" id="boxSend">${icon('send')} Замовити в Telegram</button></div>
+    </div>`;
+  renderDeliveryForm(document.getElementById('boxDelivery'));
+  document.getElementById('boxSend').onclick = () => sendBoxOrder(b);
+  box.scrollTop = 0;
+  document.getElementById('itemModal').classList.add('form-only', 'open');
+  document.getElementById('overlay').classList.add('open');
+}
+
+function sendBoxOrder(b) {
   const src = localStorage.getItem('rh_src');
-  const text = `Привіт! Хочу бокс «${b.name}» за ${b.price} грн.\n${b.link}\nЗамовлення ${orderId()}${src ? ' · ' + src : ''}`;
+  const text = `Привіт! Хочу бокс «${b.name}» за ${b.price} грн.\n${b.link}\n${deliveryText()}\nЗамовлення ${orderId()}${src ? ' · ' + src : ''}`;
   copyText(text);
   track('begin_checkout', b.price, { method: 'telegram', item_list_name: 'boxes' });
   track('order_box', b.price, { items: [{ item_name: b.name, price: b.price }] });
@@ -971,7 +990,8 @@ function renderCart() {
         </div>
         <button class="cart-remove" data-remove="${esc(key)}" aria-label="Видалити">${icon('trash')}</button>
       </div>`;
-  }).join('') + upsellHtml();
+  }).join('') + '<div id="cartDelivery"></div>' + upsellHtml();
+  renderDeliveryForm(document.getElementById('cartDelivery'));
 
   const hint = shipHint(total);
   const shipMsg = hint
@@ -991,7 +1011,7 @@ function renderCart() {
     <div class="phone-order" id="phoneBox" style="display:none">
       <input type="text" id="nameInput" placeholder="Ваше ім'я" autocomplete="given-name">
       <input type="tel" id="phoneInput" placeholder="+380 __ ___ __ __" autocomplete="tel">
-      <label class="consent"><input type="checkbox" id="consent"> Погоджуюсь, щоб мій номер використали для зв'язку щодо цього замовлення</label>
+      <label class="consent"><input type="checkbox" id="consent"> Погоджуюсь, щоб мій номер і дані доставки використали для цього замовлення</label>
       <button class="btn btn-dark" id="sendPhone" style="width:100%;justify-content:center">Передзвоніть мені</button>
     </div>
     <div class="copy-ok" id="copyOk"></div>`;
@@ -1032,6 +1052,10 @@ function renderCart() {
   };
   document.getElementById('showPhone').onclick = () => {
     document.getElementById('phoneBox').style.display = 'block';
+    const nameInput = document.getElementById('nameInput');
+    const phoneInput = document.getElementById('phoneInput');
+    if (!nameInput.value) nameInput.value = delivery.name;
+    if (!phoneInput.value) phoneInput.value = delivery.phone;
     document.getElementById('phoneInput').focus();
   };
   document.getElementById('sendPhone').onclick = sendLead;
@@ -1089,7 +1113,7 @@ function orderText() {
     return `${i + 1}. ${lineTitle(key)}: ${qtyLabel(it, cart[key])} (${sum} грн)`;
   });
   const src = localStorage.getItem('rh_src');
-  return `Привіт! Хочу замовити:\n${lines.join('\n')}\nРазом: ≈ ${total} грн\nЗамовлення ${orderId()}${src ? ' · ' + src : ''}`;
+  return `Привіт! Хочу замовити:\n${lines.join('\n')}\nРазом: ≈ ${total} грн\n${deliveryText()}\nЗамовлення ${orderId()}${src ? ' · ' + src : ''}`;
 }
 
 function copyText(text, msg) {
@@ -1215,7 +1239,7 @@ document.getElementById('overlay').onclick = () => { closeItem(); closeCart(); }
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (selWrap.classList.contains('open')) { openSort(false); selBtn.focus(); }
-  else if (modalKey) closeItem();
+  else if (document.getElementById('itemModal').classList.contains('open')) closeItem();
   else closeCart();
 });
 

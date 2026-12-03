@@ -1390,6 +1390,26 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
   .item-info { min-height: 0; overflow-y: auto; }
 }
 
+.dl { padding: 14px 0 2px; }
+.dl-title { font-size: 16px; font-weight: 800; }
+.dl-note { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 4px 0 8px; }
+.dl-zones { display: flex; gap: 8px; margin-bottom: 10px; }
+.dl-zones .chip { font-size: 14px; padding: 8px 14px; }
+.dl-field { display: block; margin-bottom: 8px; }
+.dl-field > span { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.dl-field input, .dl-pick { width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 8px; font-size: 16px; background: var(--card); color: var(--ink); }
+.dl-field input:focus, .dl-pick.open { outline: none; border-color: var(--ink); }
+.dl-pick { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+.dl-pick .ico { width: 15px; height: 15px; flex-shrink: 0; color: var(--muted); }
+.dl-pick.open .ico { transform: rotate(180deg); }
+.dl-list { max-height: 220px; overflow-y: auto; margin-top: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; }
+.dl-list button { display: block; width: 100%; text-align: left; padding: 9px 10px; border-radius: 6px; font-size: 14px; background: none; color: var(--ink); }
+.dl-list button:hover, .dl-list button:focus-visible { background: var(--bg); }
+.item-modal.form-only { width: min(440px, calc(100vw - 24px)); }
+.item-modal.form-only .item-inner { grid-template-columns: minmax(0, 1fr); }
+.item-modal.form-only .item-act .btn { flex: 1; }
+.item-modal.form-only .item-act { position: sticky; bottom: 0; background: var(--card); padding: 10px 0; margin-top: 6px; }
+
 .consent {
   display: flex;
   align-items: flex-start;
