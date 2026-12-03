@@ -1410,6 +1410,9 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 .item-modal.form-only .item-act .btn { flex: 1; }
 .item-modal.form-only .item-act { position: sticky; bottom: 0; background: var(--card); padding: 10px 0; margin-top: 6px; }
 
+.back-btn { background: none; font-size: 14px; font-weight: 600; color: var(--muted); padding: 4px 0; }
+.back-btn:hover { color: var(--ink); }
+
 .consent {
   display: flex;
   align-items: flex-start;

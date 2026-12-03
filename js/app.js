@@ -959,15 +959,26 @@ function upsellHtml() {
     </div>`;
 }
 
+let cartStep = 'items';
+
+function goStep(step) {
+  cartStep = step;
+  renderCart();
+  document.getElementById('cartBody').scrollTop = 0;
+}
+
 function renderCart() {
   const body = document.getElementById('cartBody');
   const foot = document.getElementById('cartFoot');
   const keys = Object.keys(cart);
+  if (!keys.length) cartStep = 'items';
+  document.querySelector('.drawer-head h3').textContent = cartStep === 'delivery' ? 'Доставка' : 'Кошик';
   if (!keys.length) {
     body.innerHTML = `<p class="empty-note">${icon('bag', 'ico-lg')}<br>Кошик порожній</p>`;
     foot.innerHTML = '';
     return;
   }
+  if (cartStep === 'delivery') return renderDeliveryStep(body, foot);
   let total = 0;
   body.innerHTML = keys.map(key => {
     const it = lineItem(key);
@@ -990,33 +1001,22 @@ function renderCart() {
         </div>
         <button class="cart-remove" data-remove="${esc(key)}" aria-label="Видалити">${icon('trash')}</button>
       </div>`;
-  }).join('') + '<div id="cartDelivery"></div>' + upsellHtml();
-  renderDeliveryForm(document.getElementById('cartDelivery'));
+  }).join('') + upsellHtml();
 
   const hint = shipHint(total);
   const shipMsg = hint
     ? `<div class="ship-progress ${hint.cls}">${icon(hint.cls === 'done' ? 'check' : 'truck')} ${hint.text}</div>`
     : '';
-  const belowMin = CFG.minOrder && total < CFG.minOrder;
-
   foot.innerHTML = `
     ${shipMsg}
     <div class="cart-total"><span>Разом</span><span>≈ ${total} грн</span></div>
     <div class="cart-note">Сума орієнтовна. Точну вагу і суму підтвердимо перед відправкою.</div>
     <div class="order-btns">
-      <button class="btn btn-red" id="orderTg">${icon('send')} Замовити в Telegram</button>
-      <button class="btn btn-viber" id="orderViber">${icon('viber')} Замовити у Viber</button>
-    </div>
-    <button class="link-btn" id="showPhone">${icon('phone')} Не хочу в месенджер, передзвоніть мені</button>
-    <div class="phone-order" id="phoneBox" style="display:none">
-      <input type="text" id="nameInput" placeholder="Ваше ім'я" autocomplete="given-name">
-      <input type="tel" id="phoneInput" placeholder="+380 __ ___ __ __" autocomplete="tel">
-      <label class="consent"><input type="checkbox" id="consent"> Погоджуюсь, щоб мій номер і дані доставки використали для цього замовлення</label>
-      <button class="btn btn-dark" id="sendPhone" style="width:100%;justify-content:center">Передзвоніть мені</button>
-    </div>
-    <div class="copy-ok" id="copyOk"></div>`;
+      <button class="btn btn-red" id="toDelivery">Далі: доставка ${icon('arrow')}</button>
+    </div>`;
 
-  if (belowMin) foot.querySelectorAll('.order-btns .btn').forEach(b => b.classList.add('soft-warn'));
+  if (CFG.minOrder && total < CFG.minOrder) document.getElementById('toDelivery').classList.add('soft-warn');
+  document.getElementById('toDelivery').onclick = () => goStep('delivery');
 
   body.querySelectorAll('.qty button').forEach(b =>
     b.onclick = () => bumpQty(b.dataset.key, Number(b.dataset.d)));
@@ -1037,6 +1037,35 @@ function renderCart() {
     syncCards();
   });
 
+}
+
+function renderDeliveryStep(body, foot) {
+  const total = cartTotal();
+  body.innerHTML = `
+    <button class="back-btn" id="toItems">← Назад до кошика</button>
+    <div id="cartDelivery"></div>
+    <button class="link-btn" id="showPhone">${icon('phone')} Не хочу в месенджер, передзвоніть мені</button>
+    <div class="phone-order" id="phoneBox" style="display:none">
+      <input type="text" id="nameInput" placeholder="Ваше ім'я" autocomplete="given-name">
+      <input type="tel" id="phoneInput" placeholder="+380 __ ___ __ __" autocomplete="tel">
+      <label class="consent"><input type="checkbox" id="consent"> Погоджуюсь, щоб мій номер і дані доставки використали для цього замовлення</label>
+      <button class="btn btn-dark" id="sendPhone" style="width:100%;justify-content:center">Передзвоніть мені</button>
+    </div>`;
+  renderDeliveryForm(document.getElementById('cartDelivery'));
+
+  foot.innerHTML = `
+    <div class="cart-total"><span>Разом</span><span>≈ ${total} грн</span></div>
+    <div class="order-btns">
+      <button class="btn btn-red" id="orderTg">${icon('send')} Замовити в Telegram</button>
+      <button class="btn btn-viber" id="orderViber">${icon('viber')} Замовити у Viber</button>
+    </div>
+    <div class="copy-ok" id="copyOk"></div>`;
+
+  if (CFG.minOrder && total < CFG.minOrder) {
+    foot.querySelectorAll('.order-btns .btn').forEach(b => b.classList.add('soft-warn'));
+  }
+
+  document.getElementById('toItems').onclick = () => goStep('items');
   document.getElementById('orderTg').onclick = () => {
     const text = orderText();
     copyText(text);
@@ -1221,6 +1250,7 @@ function injectSchema() {
 
 function openCart() {
   if (Object.keys(cart).length) track('view_cart', cartTotal());
+  cartStep = 'items';
   renderCart();
   document.getElementById('drawer').classList.add('open');
   document.getElementById('overlay').classList.add('open');
